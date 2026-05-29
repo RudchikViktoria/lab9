@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.demo.gui.MainController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <HBox spacing="5">
+        <TextField fx:id="usernameField" promptText="Имя" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="levelCombo"/>
+        <Button text="Войти" onAction="#onConnect"/>
+        <Button text="Выход" onAction="#onDisconnect"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="Не подключен"/>
+
+    <Separator/>
+
+    <Label text="Реакция"/>
+    <HBox spacing="5">
+        <TextField fx:id="eventField" promptText="Событие" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="emojiCombo" prefWidth="80"/>
+        <Button text="ОК" onAction="#onSendReaction"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Статистика"/>
+    <HBox spacing="5">
+        <TextField fx:id="statsField" promptText="Событие" HBox.hgrow="ALWAYS"/>
+        <Button text="Показать" onAction="#onShowStats"/>
+    </HBox>
+    <TextArea fx:id="statsArea" prefHeight="150"/>
+
+    <Separator/>
+
+    <Label text="Скрыть реакцию"/>
+    <HBox spacing="5" alignment="CENTER">
+        <ComboBox fx:id="hideCombo" prefWidth="100"/>
+        <Button text="Скрыть" onAction="#onHideReaction"/>
+    </HBox>
+
+    <TextArea fx:id="logArea" prefHeight="100"/>
+</VBox>
